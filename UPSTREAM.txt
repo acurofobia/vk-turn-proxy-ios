@@ -1,0 +1,3 @@
+Source: https://github.com/anton48/vk-turn-proxy-ios
+Revision: 0fddeef5b70044a0cf9bcd9fe093edfc4956d8c6
+License: GPL-3.0
