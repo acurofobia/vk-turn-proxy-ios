@@ -98,6 +98,9 @@ func (r *pathRestart) pathUp() int64 {
 // so a session that starts from here — on its own or by the restart below —
 // announces the new group; the restart of the old sessions is debounced.
 func (p *Proxy) OnPathUp() {
+	if p.brokerPool != nil {
+		p.brokerPool.ResetNetworkState()
+	}
 	p.rotateGroupHello()
 	// 🚨 Before the first session ever came up there is nothing to move to a
 	// new group — and the tunnel's OWN start report can land here: NWPath-

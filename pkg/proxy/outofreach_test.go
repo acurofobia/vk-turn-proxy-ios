@@ -431,8 +431,9 @@ func TestEverySessionsAllocationLifeIsWiredAndJoined(t *testing.T) {
 			at = i
 		}
 	}
+	alloc := body("func (p *Proxy) allocateTURNOnce(")
 	run := body("func (p *Proxy) runTURN(")
-	order("runTURN", run, "ear: gave.lifeOf().newEar()}", "defer func() { client.Close(); gave.lifeOf().wait() }()", "gave.lifeOf().fresh()", "client.Allocate()", "gave.lifeOf().askMappingAtAllocate(client)")
+	order("allocateTURNOnce+runTURN", alloc+"\n"+run, "ear: gave.lifeOf().newEar()}", "gave.lifeOf().fresh()", "client.Allocate()", "defer func() { client.Close(); gave.lifeOf().wait() }()", "gave.lifeOf().askMappingAtAllocate(client)")
 	setup := body("func (p *Proxy) setupSRTPSession(")
 	order("setupSRTPSession", setup, "ear: gave.lifeOf().newEar()}", "gave.lifeOf().fresh()", "tc.Allocate()", "gave.lifeOf().askMappingAtAllocate(tc)")
 	a := strings.Index(setup, "abortSetup := func() {")

@@ -298,6 +298,9 @@ type bootstrapBracket struct {
 }
 
 func (cp *credPool) bootstrap() *bootstrapBracket {
+	if cp == nil {
+		return &bootstrapBracket{}
+	}
 	cp.beginBootstrap()
 	return &bootstrapBracket{cp: cp, open: true}
 }

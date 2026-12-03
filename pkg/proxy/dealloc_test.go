@@ -576,7 +576,7 @@ func TestEveryTeardownConfirmsItsDeallocateOverUDPOnly(t *testing.T) {
 		t.Errorf("proxy.go calls p.releaseAllocation %d times, want 2: runTURN's defer and setupSRTPSession's closure", n)
 	}
 	for _, guarded := range []string{
-		`if p\.config\.UseUDP \{\s*release = func\(\) deallocVerdict \{ return p\.releaseAllocation\(client, creds, connIdx\) \}\s*\}`,
+		`if (?:p\.config\.UseUDP|usedUDP) \{\s*release = func\(\) deallocVerdict \{ return p\.releaseAllocation\(client, creds, connIdx\) \}\s*\}`,
 		`if p\.config\.UseUDP \{\s*release = func\(\) deallocVerdict \{ return p\.releaseAllocation\(tc, creds, connIdx\) \}\s*\}`,
 	} {
 		if !regexp.MustCompile(guarded).MatchString(src) {

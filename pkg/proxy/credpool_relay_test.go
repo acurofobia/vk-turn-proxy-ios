@@ -342,14 +342,18 @@ func TestEveryRelayLegFailureIsToldToTheRelayHealth(t *testing.T) {
 		t.Fatal(err)
 	}
 	code := string(src)
+	alloc := goFuncBody(t, "proxy.go", "func (p *Proxy) allocateTURNOnce(")
 	turn := goFuncBody(t, "proxy.go", "func (p *Proxy) runTURN(")
 	srtp := goFuncBody(t, "proxy.go", "func (p *Proxy) setupSRTPSession(")
+	if n := strings.Count(alloc, `fmt.Errorf("dial TURN`) + strings.Count(alloc, `fmt.Errorf("TURN allocate:`); n != 5 {
+		t.Errorf("allocateTURNOnce: %d wrapped dial/allocate errors, want 5", n)
+	}
 	for _, tc := range []struct {
 		body, name string
 		calls      int
 		slot       string
 	}{
-		{turn, "runTURN", 4, "p.relayUnanswered(connIdx, slotIdx, creds, turnAddr, attempt, "},
+		{turn, "runTURN", 1, "p.relayUnanswered(connIdx, slotIdx, creds, turnAddr, attempt, "},
 		{srtp, "setupSRTPSession", 3, "p.relayUnanswered(connIdx, credSlot, creds, turnAddr, attempt, "},
 	} {
 		if n := strings.Count(tc.body, tc.slot); n != tc.calls {

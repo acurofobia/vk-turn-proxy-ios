@@ -416,8 +416,12 @@ func (p *Proxy) runWakeProbe(ctx context.Context, connIdx, credSlot int, label s
 			if *seq >= lastPongS {
 				sentSinceLastPong = *seq - lastPongS
 			}
+			var authErrCount int64
+			if p.credPool != nil {
+				authErrCount = p.credPool.authErrorCount(credSlot)
+			}
 			log.Printf("proxy: [conn %d on slot %d] %sactive probe (post-wake) no echo within %s of listening (sentSeq=%d lastPongSeq=%d sentSinceLastPong=%d authErrorsOnSlot=%d%s), killing",
-				connIdx, credSlot, label, wakeProbeWindow, *seq, lastPongS, sentSinceLastPong, p.credPool.authErrorCount(credSlot), wakeProbeDetail(adopted, &st))
+				connIdx, credSlot, label, wakeProbeWindow, *seq, lastPongS, sentSinceLastPong, authErrCount, wakeProbeDetail(adopted, &st))
 			return false, covered, nil
 		}
 		timer.Reset(wakeProbePoll)
